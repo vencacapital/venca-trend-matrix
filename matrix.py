@@ -1,6 +1,6 @@
 """Venca Trend Matrix - daily trend scores for FX and commodities.
 Writes data/matrix.json and data/matrix.csv. Runs on GitHub Actions."""
-import json, math, datetime as dt
+import json, math, os, datetime as dt
 import pandas as pd
 import yfinance as yf
 
@@ -54,9 +54,10 @@ def main():
     rows.sort(key=lambda r: abs(r["matrix"]), reverse=True)
     for i, r in enumerate(rows, 1):
         r["rank"] = i
-    out = {"updated_utc": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+    out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
            "method": "Matrix = weighted momentum t-stats (20/60/120d). LT = price vs 200d and 50d vs 200d. ST = price vs 20d and 20d momentum. Confidence = signals agreeing (0-5).",
            "instruments": rows}
+    os.makedirs("data", exist_ok=True)
     with open("data/matrix.json", "w") as f:
         json.dump(out, f, indent=2)
     pd.DataFrame(rows).to_csv("data/matrix.csv", index=False)
