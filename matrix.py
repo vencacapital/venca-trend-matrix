@@ -31,8 +31,8 @@ def score_one(close: pd.Series):
     lt = 1 if (last > sma200 and sma50 > sma200) else -1 if (last < sma200 and sma50 < sma200) else 0
     st = 1 if (last > sma20 and ts[0] > 0) else -1 if (last < sma20 and ts[0] < 0) else 0
     direction = 1 if matrix > 0 else -1
-    # Confidence: how many independent signals agree with the matrix direction (0-5)
-    signals = [lt, st, *(1 if t > 0 else -1 for t in ts)]
+    # Confidence: signals agreeing with the matrix direction (0-5); momentum only counts when |t| > 1
+    signals = [lt, st, *(1 if t > 1.0 else -1 if t < -1.0 else 0 for t in ts)]
     confidence = sum(1 for s in signals if s == direction)
     today = float(close.iloc[-1] / close.iloc[-2] - 1) * 100
     return {"price": last, "today_pct": round(today, 2), "matrix": matrix,
