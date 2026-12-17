@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-17 20:18",
+  "updated_utc": "2026-12-17 20:22",
   "method": "Spread = base minus quote 2y govt yield; rates_agree = 20d spread change points with the trend (confidence -1 if not). Matrix = weighted momentum t-stats (20/60/120d). LT = price vs 200d and 50d vs 200d. ST = price vs 20d and 20d momentum. Confidence = signals agreeing (0-5).",
   "yield_sources": {
     "USD": "ok, last 2026-12-15 = 4.670%",
@@ -15,8 +15,8 @@
     {
       "instrument": "EUR/USD",
       "ticker": "EURUSD=X",
-      "price": 1.072961449623108,
-      "today_pct": -0.28,
+      "price": 1.0730764865875244,
+      "today_pct": -0.27,
       "matrix": -182,
       "lt": -1,
       "st": -1,
@@ -30,8 +30,8 @@
     {
       "instrument": "AUD/USD",
       "ticker": "AUDUSD=X",
-      "price": 0.6450364589691162,
-      "today_pct": 0.31,
+      "price": 0.6451613306999207,
+      "today_pct": 0.33,
       "matrix": -181,
       "lt": -1,
       "st": -1,
@@ -45,8 +45,8 @@
     {
       "instrument": "USD/CHF",
       "ticker": "CHF=X",
-      "price": 0.8669700026512146,
-      "today_pct": -0.12,
+      "price": 0.866919994354248,
+      "today_pct": -0.13,
       "matrix": 146,
       "lt": 1,
       "st": 1,
@@ -57,20 +57,23 @@
     {
       "instrument": "AUD/JPY",
       "ticker": "AUDJPY=X",
-      "price": 104.13600158691406,
+      "price": 104.12799835205078,
       "today_pct": 0.1,
       "matrix": -141,
       "lt": -1,
       "st": -1,
       "confidence": 5,
-      "spread": null,
+      "spread": 2.723,
+      "spread_chg_20d": -0.237,
+      "spread_corr_60d": -0.02,
+      "rates_agree": true,
       "rank": 4
     },
     {
       "instrument": "NZD/USD",
       "ticker": "NZDUSD=X",
-      "price": 0.5349882245063782,
-      "today_pct": -0.21,
+      "price": 0.5350455045700073,
+      "today_pct": -0.2,
       "matrix": -127,
       "lt": -1,
       "st": -1,
@@ -84,9 +87,9 @@
     {
       "instrument": "GBP/USD",
       "ticker": "GBPUSD=X",
-      "price": 1.2795741558074951,
-      "today_pct": -0.35,
-      "matrix": -126,
+      "price": 1.2798361778259277,
+      "today_pct": -0.33,
+      "matrix": -125,
       "lt": -1,
       "st": -1,
       "confidence": 4,
@@ -97,9 +100,24 @@
       "rank": 6
     },
     {
+      "instrument": "EUR/JPY",
+      "ticker": "EURJPY=X",
+      "price": 173.20599365234375,
+      "today_pct": -0.5,
+      "matrix": -119,
+      "lt": -1,
+      "st": -1,
+      "confidence": 4,
+      "spread": 1.108,
+      "spread_chg_20d": -0.124,
+      "spread_corr_60d": 0.25,
+      "rates_agree": true,
+      "rank": 7
+    },
+    {
       "instrument": "GBP/AUD",
       "ticker": "GBPAUD=X",
-      "price": 1.9842900037765503,
+      "price": 1.9842300415039062,
       "today_pct": -0.62,
       "matrix": 116,
       "lt": 1,
@@ -109,14 +127,14 @@
       "spread_chg_20d": 0.171,
       "spread_corr_60d": 0.08,
       "rates_agree": true,
-      "rank": 7
+      "rank": 8
     },
     {
       "instrument": "EUR/GBP",
       "ticker": "EURGBP=X",
-      "price": 0.8383100032806396,
-      "today_pct": 0.05,
-      "matrix": -99,
+      "price": 0.8381999731063843,
+      "today_pct": 0.03,
+      "matrix": -100,
       "lt": -1,
       "st": 1,
       "confidence": 2,
@@ -124,60 +142,66 @@
       "spread_chg_20d": 0.241,
       "spread_corr_60d": 0.47,
       "rates_agree": false,
-      "rank": 8
+      "rank": 9
     },
     {
       "instrument": "Silver",
       "ticker": "SI=F",
-      "price": 43.845001220703125,
-      "today_pct": 5.95,
+      "price": 43.88999938964844,
+      "today_pct": 6.06,
       "matrix": -98,
       "lt": -1,
       "st": 0,
       "confidence": 2,
-      "rank": 9
+      "rank": 10
     },
     {
       "instrument": "NZD/JPY",
       "ticker": "NZDJPY=X",
-      "price": 86.36299896240234,
-      "today_pct": -0.41,
+      "price": 86.35199737548828,
+      "today_pct": -0.42,
       "matrix": -95,
       "lt": -1,
       "st": -1,
       "confidence": 3,
-      "spread": null,
-      "rank": 10
+      "spread": 2.008,
+      "spread_chg_20d": -0.054,
+      "spread_corr_60d": 0.03,
+      "rates_agree": true,
+      "rank": 11
     },
     {
       "instrument": "Copper",
       "ticker": "HG=F",
-      "price": 5.489999771118164,
-      "today_pct": 5.12,
+      "price": 5.491499900817871,
+      "today_pct": 5.15,
       "matrix": -81,
       "lt": -1,
       "st": 0,
       "confidence": 2,
-      "rank": 11
+      "rank": 12
     },
     {
       "instrument": "GBP/JPY",
       "ticker": "GBPJPY=X",
-      "price": 206.63600158691406,
-      "today_pct": -0.53,
-      "matrix": -73,
+      "price": 206.6300048828125,
+      "today_pct": -0.54,
+      "matrix": -74,
       "lt": -1,
       "st": -1,
       "confidence": 2,
-      "spread": null,
-      "rank": 12
+      "spread": 2.791,
+      "spread_chg_20d": -0.312,
+      "spread_corr_60d": -0.2,
+      "rates_agree": true,
+      "rank": 13
     },
     {
       "instrument": "USD/CAD",
       "ticker": "CAD=X",
-      "price": 1.4440200328826904,
-      "today_pct": 0.12,
-      "matrix": 72,
+      "price": 1.443600058555603,
+      "today_pct": 0.09,
+      "matrix": 71,
       "lt": 1,
       "st": 1,
       "confidence": 3,
@@ -185,13 +209,13 @@
       "spread_chg_20d": 0.01,
       "spread_corr_60d": 0.68,
       "rates_agree": true,
-      "rank": 13
+      "rank": 14
     },
     {
       "instrument": "AUD/NZD",
       "ticker": "AUDNZD=X",
-      "price": 1.205489993095398,
-      "today_pct": 0.5,
+      "price": 1.2056399583816528,
+      "today_pct": 0.52,
       "matrix": -63,
       "lt": 0,
       "st": -1,
@@ -200,14 +224,14 @@
       "spread_chg_20d": -0.292,
       "spread_corr_60d": 0.28,
       "rates_agree": true,
-      "rank": 14
+      "rank": 15
     },
     {
       "instrument": "EUR/AUD",
       "ticker": "EURAUD=X",
-      "price": 1.6635199785232544,
-      "today_pct": -0.58,
-      "matrix": 62,
+      "price": 1.6632800102233887,
+      "today_pct": -0.6,
+      "matrix": 61,
       "lt": 0,
       "st": 1,
       "confidence": 1,
@@ -215,41 +239,44 @@
       "spread_chg_20d": 0.202,
       "spread_corr_60d": 0.53,
       "rates_agree": true,
-      "rank": 15
+      "rank": 16
     },
     {
       "instrument": "Gold",
       "ticker": "GC=F",
-      "price": 3728.39990234375,
-      "today_pct": 2.46,
+      "price": 3729.699951171875,
+      "today_pct": 2.5,
       "matrix": -60,
       "lt": -1,
       "st": 0,
       "confidence": 2,
-      "rank": 16
+      "rank": 17
     },
     {
       "instrument": "USD/JPY",
       "ticker": "JPY=X",
-      "price": 161.4980010986328,
-      "today_pct": -0.18,
-      "matrix": 55,
+      "price": 161.46600341796875,
+      "today_pct": -0.2,
+      "matrix": 54,
       "lt": 0,
       "st": 1,
-      "confidence": 2,
-      "spread": null,
-      "rank": 17
+      "confidence": 1,
+      "spread": 2.853,
+      "spread_chg_20d": -0.145,
+      "spread_corr_60d": 0.1,
+      "rates_agree": false,
+      "rank": 18
     },
     {
       "instrument": "Natural Gas",
       "ticker": "NG=F",
-      "price": 3.632999897003174,
-      "today_pct": -6.77,
+      "price": 3.634999990463257,
+      "today_pct": -6.72,
       "matrix": 49,
       "lt": 1,
       "st": 1,
       "confidence": 2,
-      "rank": 18
+      "rank": 19
     },
     {
       "instrument": "Brent Crude",
@@ -260,18 +287,18 @@
       "lt": 0,
       "st": -1,
       "confidence": 1,
-      "rank": 19
+      "rank": 20
     },
     {
       "instrument": "WTI Crude",
       "ticker": "CL=F",
-      "price": 80.62000274658203,
-      "today_pct": 2.91,
+      "price": 80.6500015258789,
+      "today_pct": 2.95,
       "matrix": -13,
       "lt": -1,
       "st": -1,
       "confidence": 2,
-      "rank": 20
+      "rank": 21
     }
   ]
 }
