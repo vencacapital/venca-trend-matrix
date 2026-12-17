@@ -44,10 +44,18 @@ def ca():
     return pd.Series({pd.Timestamp(o["d"]): float(o["BD.CDN.2YR.DQ.YLD"]["v"]) for o in j["observations"] if o.get("BD.CDN.2YR.DQ.YLD", {}).get("v")})
 
 def jp():
-    raw = get("https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv").content.decode("latin-1")
-    df = pd.read_csv(io.StringIO(raw), skiprows=1)
-    d = pd.to_datetime(df.iloc[:, 0], errors="coerce"); v = pd.to_numeric(df["2Y"], errors="coerce")
-    s = pd.Series(v.values, index=d).dropna(); return s[s.index > "2024-01-01"]
+    parts = []
+    for url in ["https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/historical/jgbcme_all.csv",
+                "https://www.mof.go.jp/english/policy/jgbs/reference/interest_rate/jgbcme.csv"]:
+        try:
+            raw = get(url).content.decode("latin-1")
+            df = pd.read_csv(io.StringIO(raw), skiprows=1)
+            d = pd.to_datetime(df.iloc[:, 0], errors="coerce"); v = pd.to_numeric(df["2Y"], errors="coerce")
+            parts.append(pd.Series(v.values, index=d).dropna())
+        except Exception as e:
+            print("JP part failed", url, e)
+    s = pd.concat(parts).sort_index(); s = s[~s.index.duplicated(keep="last")]
+    return s[s.index > "2024-01-01"]
 
 def uk():
     url = ("https://www.bankofengland.co.uk/boeapps/database/_iadb-fromshowcolumns.asp?csv.x=yes"

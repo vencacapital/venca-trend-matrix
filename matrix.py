@@ -45,7 +45,6 @@ def spread_info(name, close, ylds):
     base, quote = name.split("/")
     if base not in ylds or quote not in ylds: return {"spread": None}
     sp = (ylds[base] - ylds[quote]).dropna()
-    if len(sp) < 80: print("spread short", name, len(sp), len(ylds[base]), len(ylds[quote]), ylds[quote].index[:2].tolist())
     if len(sp) < 80 or (pd.Timestamp.now() - sp.index[-1]).days > 14: return {"spread": None}
     px = close.dropna(); px.index = px.index.tz_localize(None) if px.index.tz is not None else px.index
     j = pd.concat([sp.rename("s"), px.rename("p")], axis=1).dropna()
