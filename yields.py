@@ -32,8 +32,18 @@ def nz():
     return pd.Series(v.values, index=d).dropna()
 
 def ea():
+    # German 2y government yield (Bundesbank) as the euro benchmark; ECB curve as fallback
+    try:
+        url = "https://api.statistiken.bundesbank.de/rest/data/BBSIS/D.I.ZST.ZI.EUR.S1311.B.A604.R02XX.R.A.A._Z._Z.A?format=csv&lang=en&startPeriod=2024-01-01"
+        raw = get(url).text.splitlines()
+        rows = [l.split(",") for l in raw if l[:2] in ("20",)]
+        s = pd.Series({pd.Timestamp(r[0]): pd.to_numeric(r[1], errors="coerce") for r in rows}).dropna()
+        if len(s) > 50: return s
+    except Exception:
+        pass
     url = "https://data-api.ecb.europa.eu/service/data/YC/B.U2.EUR.4F.G_N_A.SV_C_YM.SR_2Y?format=csvdata&startPeriod=2024-01-01"
-    df = pd.read_csv(io.StringIO(get(url).text))
+    r = requests.get(url, headers=H, timeout=180); r.raise_for_status()
+    df = pd.read_csv(io.StringIO(r.text))
     return pd.Series(df["OBS_VALUE"].values, index=pd.to_datetime(df["TIME_PERIOD"])).dropna()
 
 def ca():

@@ -3,6 +3,7 @@ Writes data/matrix.json and data/matrix.csv. Runs on GitHub Actions."""
 import json, math, os, datetime as dt
 import pandas as pd
 import yfinance as yf
+from yields import all_yields
 
 INSTRUMENTS = {
     "AUD/USD": "AUDUSD=X", "NZD/USD": "NZDUSD=X", "EUR/USD": "EURUSD=X",
@@ -38,7 +39,23 @@ def score_one(close: pd.Series):
     return {"price": last, "today_pct": round(today, 2), "matrix": matrix,
             "lt": lt, "st": st, "confidence": confidence}
 
+def spread_info(name, close, ylds):
+    """2y spread (base minus quote), its 20-day change, and 60-day correlation of spread changes vs price changes."""
+    if "/" not in name: return {}
+    base, quote = name.split("/")
+    if base not in ylds or quote not in ylds: return {"spread": None}
+    sp = (ylds[base] - ylds[quote]).dropna()
+    if len(sp) < 80 or (pd.Timestamp.now() - sp.index[-1]).days > 7: return {"spread": None}
+    px = close.dropna(); px.index = px.index.tz_localize(None) if px.index.tz is not None else px.index
+    j = pd.concat([sp.rename("s"), px.rename("p")], axis=1).dropna()
+    corr = j["s"].diff(5).iloc[-60:].corr(j["p"].pct_change(5).iloc[-60:]) if len(j) > 70 else None
+    chg = float(sp.iloc[-1] - sp.iloc[-21]) if len(sp) > 21 else None
+    return {"spread": round(float(sp.iloc[-1]), 3), "spread_chg_20d": None if chg is None else round(chg, 3),
+            "spread_corr_60d": None if corr is None or pd.isna(corr) else round(float(corr), 2)}
+
 def main():
+    ylds, ystatus = all_yields()
+    print("Yields:", ystatus)
     tickers = list(INSTRUMENTS.values())
     data = yf.download(tickers, period="2y", interval="1d", auto_adjust=False,
                        progress=False, group_by="ticker", threads=True)
@@ -50,13 +67,20 @@ def main():
             print(f"skip {name}: {e}")
             res = None
         if res:
-            rows.append({"instrument": name, "ticker": tk, **res})
+            si = spread_info(name, data[tk]["Close"], ylds)
+            if si.get("spread") is not None and si.get("spread_chg_20d") is not None:
+                # Rates agree when the 20-day spread change points the same way as the trend
+                agree = (si["spread_chg_20d"] > 0) == (res["matrix"] > 0)
+                si["rates_agree"] = agree
+                if not agree:
+                    res["confidence"] = max(0, res["confidence"] - 1)
+            rows.append({"instrument": name, "ticker": tk, **res, **si})
     rows.sort(key=lambda r: abs(r["matrix"]), reverse=True)
     for i, r in enumerate(rows, 1):
         r["rank"] = i
     out = {"updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M"),
-           "method": "Matrix = weighted momentum t-stats (20/60/120d). LT = price vs 200d and 50d vs 200d. ST = price vs 20d and 20d momentum. Confidence = signals agreeing (0-5).",
-           "instruments": rows}
+           "method": "Spread = base minus quote 2y govt yield; rates_agree = 20d spread change points with the trend (confidence -1 if not). Matrix = weighted momentum t-stats (20/60/120d). LT = price vs 200d and 50d vs 200d. ST = price vs 20d and 20d momentum. Confidence = signals agreeing (0-5).",
+           "yield_sources": ystatus, "instruments": rows}
     os.makedirs("data", exist_ok=True)
     with open("data/matrix.json", "w") as f:
         json.dump(out, f, indent=2)
