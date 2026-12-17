@@ -8,28 +8,21 @@ H = {"User-Agent": "Mozilla/5.0 (venca-trend-matrix; contact dave@vencacapital.c
 def get(url, **kw):
     r = requests.get(url, headers=H, timeout=60, **kw); r.raise_for_status(); return r
 
+def local(path):
+    """AUD/NZD yields are downloaded on Dave's laptop each morning (RBA/RBNZ block cloud servers) and saved here."""
+    df = pd.read_csv(path).dropna()
+    return pd.Series(df["yield"].astype(float).values, index=pd.to_datetime(df["date"]))
+
 def us():
     df = pd.read_csv(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS2").text))
     df.columns = ["date", "y"]; df["y"] = pd.to_numeric(df["y"], errors="coerce")
     return df.dropna().set_index(pd.to_datetime(df.dropna()["date"]))["y"]
 
 def au():
-    raw = get("https://www.rba.gov.au/statistics/tables/csv/f2-data.csv").content.decode("latin-1")
-    df = pd.read_csv(io.StringIO(raw), header=None, skiprows=1)
-    title = df.iloc[0].astype(str)
-    col = [i for i, t in enumerate(title) if "2 years" in t.lower() and "commonwealth" in t.lower()][0]
-    data = df[df[0].astype(str).str.match(r"\d{2}-[A-Za-z]{3}-\d{4}")]
-    s = pd.Series(pd.to_numeric(data[col], errors="coerce").values, index=pd.to_datetime(data[0], format="%d-%b-%Y"))
-    return s.dropna()
+    return local("data/au_2y.csv")
 
 def nz():
-    b = get("https://www.rbnz.govt.nz/-/media/project/sites/rbnz/files/statistics/series/b/b2/hb2-daily.xlsx").content
-    df = pd.read_excel(io.BytesIO(b), header=None)
-    hdr_row = df.index[df.astype(str).apply(lambda r: r.str.contains("2 year", case=False).any(), axis=1)][0]
-    col = [i for i, v in enumerate(df.iloc[hdr_row].astype(str)) if "2 year" in v.lower() and "government" in " ".join(df.iloc[max(0,hdr_row-2):hdr_row+1, i].astype(str)).lower()]
-    col = col[0] if col else [i for i, v in enumerate(df.iloc[hdr_row].astype(str)) if "2 year" in v.lower()][0]
-    d = pd.to_datetime(df[0], errors="coerce"); v = pd.to_numeric(df[col], errors="coerce")
-    return pd.Series(v.values, index=d).dropna()
+    return local("data/nz_2y.csv")
 
 def ea():
     # German 2y government yield (Bundesbank) as the euro benchmark; ECB curve as fallback
